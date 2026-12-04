@@ -1,62 +1,119 @@
 # Personnel Management MVC
 
-A web-based personnel and department management system built with **ASP.NET Core MVC** and **Entity Framework Core**. This project provides an administrative interface for managing employee records, organizational departments, and related data through a structured MVC architecture.
+**A Personnel and Department Management Web Application built with ASP.NET Core MVC and Entity Framework Core.**
 
-\<p align="center">   \<img src="[https://img.shields.io/badge/C%23-512BD4?style=for-the-badge&logo=csharp&logoColor=white](https://img.shields.io/badge/C%23-512BD4?style=for-the-badge\&logo=csharp\&logoColor=white)" alt="C#" />   \<img src="[https://img.shields.io/badge/.NET%2010-512BD4?style=for-the-badge&logo=dotnet&logoColor=white](https://img.shields.io/badge/.NET%2010-512BD4?style=for-the-badge\&logo=dotnet\&logoColor=white)" alt=".NET 10" />   \<img src="[https://img.shields.io/badge/ASP.NET%20Core-MVC-512BD4?style=for-the-badge&logo=dotnet&logoColor=white](https://img.shields.io/badge/ASP.NET%20Core-MVC-512BD4?style=for-the-badge\&logo=dotnet\&logoColor=white)" alt="ASP.NET Core MVC" />   \<img src="[https://img.shields.io/badge/Entity%20Framework%20Core-512BD4?style=for-the-badge&logo=dotnet&logoColor=white](https://img.shields.io/badge/Entity%20Framework%20Core-512BD4?style=for-the-badge\&logo=dotnet\&logoColor=white)" alt="Entity Framework Core" />   \<img src="[https://img.shields.io/badge/SQL%20Server-CC2927?style=for-the-badge&logo=microsoftsqlserver&logoColor=white](https://img.shields.io/badge/SQL%20Server-CC2927?style=for-the-badge\&logo=microsoftsqlserver\&logoColor=white)" alt="SQL Server" /> \</p>
+Personnel Management MVC is a web-based application designed to manage employee records and organizational departments. It demonstrates the use of the MVC architectural pattern, relational database relationships, CRUD operations, and cookie-based authentication.
+
+![.NET 10](https://img.shields.io/badge/.NET-10.0-512BD4?style=flat-square&logo=dotnet)
+![C#](https://img.shields.io/badge/C%23-512BD4?style=flat-square&logo=csharp)
+![ASP.NET Core MVC](https://img.shields.io/badge/ASP.NET%20Core-MVC-512BD4?style=flat-square&logo=dotnet)
+![Entity Framework Core](https://img.shields.io/badge/Entity%20Framework-Core-512BD4?style=flat-square)
+![SQL Server](https://img.shields.io/badge/SQL%20Server-CC2927?style=flat-square&logo=microsoftsqlserver)
 
 ---
 
+## Table of Contents
+
+- [Overview](#overview)
+- [Features](#features)
+- [Technology Stack](#technology-stack)
+- [Architecture](#architecture)
+- [Database Model](#database-model)
+- [Project Structure](#project-structure)
+- [Getting Started](#getting-started)
+- [Configuration](#configuration)
+- [Security Considerations](#security-considerations)
+- [Future Improvements](#future-improvements)
+- [Author](#author)
+
 ## Overview
 
-Personnel Management MVC is designed to simplify employee and department administration.
+The application provides an administrative interface for managing personnel and departments.
 
-The application follows the Model-View-Controller (MVC) architectural pattern and uses Entity Framework Core for database operations. Administrators can manage personnel records, organize departments, and access protected application pages through a cookie-based authentication system.
+It uses ASP.NET Core MVC to organize application responsibilities into Models, Views, and Controllers. Entity Framework Core handles database operations and relationships, while cookie authentication protects application routes.
+
+The project focuses on practical implementation of core web development concepts using the .NET ecosystem.
 
 ## Features
 
 ### Personnel Management
 
-- Display personnel records.
+- View personnel records.
 - Add new personnel.
 - Update existing personnel information.
 - Delete personnel records.
-- Assign personnel to departments.
+- Associate personnel with departments.
+- Display the department associated with each employee.
 
 ### Department Management
 
-- Display department records.
+- View department records.
 - Create new departments.
 - Update department information.
 - Delete departments.
-- View department details and associated personnel.
+- Display department details.
+- List personnel belonging to a department.
 
-### Authentication and Authorization
+### Authentication
 
-- Administrator login functionality.
+- Administrator login page.
 - Cookie-based authentication.
-- Protected application routes.
-- Authentication-based access control.
+- Claims-based user identity.
+- Authentication required for protected application routes.
 
 ## Technology Stack
 
-| Technology               | Description                  |
-| ------------------------ | ---------------------------- |
-| C#                       | Primary programming language |
-| ASP.NET Core MVC         | Web application framework    |
-| .NET 10                  | Application platform         |
-| Entity Framework Core 10 | Object-relational mapping    |
-| Microsoft SQL Server     | Relational database          |
-| Razor Views              | Server-side user interface   |
-| Cookie Authentication    | Authentication mechanism     |
+| Technology | Purpose |
+|---|---|
+| C# | Primary programming language |
+| .NET 10 | Development platform |
+| ASP.NET Core MVC | Web application framework |
+| Entity Framework Core 10 | Object-relational mapping |
+| Microsoft SQL Server | Relational database |
+| Razor Views | Server-side UI rendering |
+| Cookie Authentication | Authentication mechanism |
+| Git & GitHub | Version control and source code hosting |
 
 ## Architecture
 
-The application follows the MVC design pattern:
+The project follows the Model-View-Controller (MVC) architectural pattern.
 
-- **Models:** Represent application entities and database relationships.
-- **Views:** Provide the user interface using Razor.
-- **Controllers:** Handle incoming requests and application operations.
-- **Migrations:** Track database schema changes.
+| Component | Responsibility |
+|---|---|
+| Models | Application entities and data relationships |
+| Views | User interface and Razor pages |
+| Controllers | Request handling and application operations |
+| Migrations | Database schema versioning |
+| Program.cs | Application configuration and middleware pipeline |
+
+## Database Model
+
+The application contains three main entities:
+
+**Admin**
+- AdminID
+- Username
+- Password
+
+**Personel**
+- PersonelID
+- Ad
+- Soyad
+- City
+- BirimID
+
+**Birim**
+- BirimID
+- BirimAd
+- Personels
+
+### Entity Relationships
+
+- A department can be associated with multiple personnel records.
+- Each personnel record contains a department reference.
+- Administrator records are used by the login mechanism.
+
+Entity Framework Core manages database access and the relationships between these entities.
 
 ## Project Structure
 
@@ -64,6 +121,7 @@ The application follows the MVC design pattern:
 Personnel-Management-MVC/
 │
 ├── ProjeCore/
+│   │
 │   ├── Controllers/
 │   │   ├── BirimController.cs
 │   │   ├── HomeController.cs
@@ -96,114 +154,107 @@ Personnel-Management-MVC/
 
 ### Prerequisites
 
-Make sure the following tools are installed:
+Before running the application, make sure you have:
 
 - .NET 10 SDK
 - Microsoft SQL Server or SQL Server Express
-- Visual Studio 2022 or a compatible development environment
 - Entity Framework Core CLI
+- A compatible IDE such as Visual Studio
 
-### Installation
-
-**1. Clone the repository**
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/hasanenises/Personnel-Management-MVC.git
 ```
 
-**2. Navigate to the project directory**
+### 2. Navigate to the Project Directory
 
 ```bash
 cd Personnel-Management-MVC
 ```
 
-**3. Configure the database connection**
-
-Open `ProjeCore/Models/Context.cs` and configure the SQL Server connection string to match your local database environment.
-
-**4. Restore NuGet packages**
+### 3. Restore Dependencies
 
 ```bash
 dotnet restore
 ```
 
-**5. Install Entity Framework Core CLI if necessary**
+### 4. Install Entity Framework Core CLI
+
+If it is not already installed:
 
 ```bash
 dotnet tool install --global dotnet-ef
 ```
 
-**6. Apply database migrations**
+### 5. Configure the Database
+
+Update the SQL Server connection string in:
+
+`ProjeCore/Models/Context.cs`
+
+Make sure your SQL Server instance is running and accessible.
+
+### 6. Apply Database Migrations
 
 ```bash
 dotnet ef database update --project ProjeCore
 ```
 
-**7. Run the application**
+### 7. Run the Application
 
 ```bash
 dotnet run --project ProjeCore
 ```
 
-The application will display its local development URL in the terminal.
+The application will display its local URL in the terminal. Open that URL in your browser.
 
-## Database Design
+## Configuration
 
-The project uses Microsoft SQL Server as its relational database and Entity Framework Core for data access.
+The current database configuration uses:
 
-The main entities include:
+- SQL Server Express
+- Database name: `BirimDb`
+- Windows Integrated Security
 
-- **Personel:** Stores employee information.
-- **Birim:** Represents organizational departments.
-- **Admin:** Stores administrator account information.
+You may need to modify the connection string to match your local SQL Server installation.
 
-Personnel and department entities are connected through a relationship managed by Entity Framework Core.
+The application requires administrator data in the `Admins` database table for login.
+
+No default administrator credentials are provided in this repository.
 
 ## Security Considerations
 
-The current authentication implementation is intended for development and educational purposes.
+This project is a learning and development project. Its current authentication implementation should not be considered production-ready.
 
-Before deploying the application to a production environment, the following improvements are recommended:
+Recommended security improvements include:
 
-- Store passwords using a secure password-hashing mechanism.
-- Use secure credential validation.
-- Protect sensitive configuration values.
-- Apply appropriate authorization rules.
-- Use HTTPS in production.
-
-## Learning Objectives
-
-This project demonstrates practical experience with:
-
-- ASP.NET Core MVC development.
-- CRUD operations.
-- Entity Framework Core.
-- SQL Server integration.
-- Relational database design.
-- MVC application architecture.
-- Cookie-based authentication.
-- Razor view development.
+- Hash passwords instead of storing them as plain text.
+- Use secure configuration for database credentials.
+- Add server-side input validation.
+- Use appropriate HTTP methods and anti-forgery protection for data-changing operations.
+- Review authorization rules before production deployment.
+- Enforce HTTPS in production.
 
 ## Future Improvements
 
-Potential enhancements include:
+Potential areas for further development:
 
+- ASP.NET Core Identity integration.
 - Role-based authorization.
-- Search and filtering.
-- Pagination.
-- Data validation improvements.
+- Search and filtering functionality.
+- Pagination for personnel records.
 - Dashboard statistics.
-- Enhanced user interface.
-- Secure password management.
+- Improved validation and error handling.
+- Dependency injection for database context management.
+- Responsive user interface enhancements.
 
-## Developer
+## Author
 
-**Alhasan Enis**
+**GitHub:** [hasanenises](https://github.com/hasanenises)
 
-GitHub: [@hasanenises](https://github.com/hasanenises)
+**Repository:** [Personnel-Management-MVC](https://github.com/hasanenises/Personnel-Management-MVC)
 
 ---
 
-\<p align="center">
-&#x20; If you find this project interesting, feel free to explore the repository and leave a ⭐.
-\</p>
+*Developed as an ASP.NET Core MVC project to demonstrate personnel management, database operations, and authentication concepts.*
