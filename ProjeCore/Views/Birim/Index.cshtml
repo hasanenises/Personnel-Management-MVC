@@ -1,0 +1,26 @@
+﻿@{
+    Layout = "~/Views/Shared/_TestLayout.cshtml";
+}
+@using ProjeCore.Models
+@model List<Birim>
+<br />
+<table class="table table-bordered">
+    <tr>
+        <th>ID</th>
+        <th>Birim Ad</th>
+        <th>Delete</th>
+        <th>Update</th>
+        <th>Details</th>
+    </tr>
+    @foreach (var x in Model)
+    {
+        <tr>
+            <td>@x.BirimID</td>
+            <td>@x.BirimAd</td>
+            <td><a href="/Birim/DeleteBirim/@x.BirimID" class="btn btn-danger">Delete</a></td>
+            <td><a href="/Birim/BirimGetir/@x.BirimID" class="btn btn-warning">Update</a></td>
+            <td><a href="/Birim/BirimDetay/@x.BirimID" class="btn btn-info">Details</a></td>
+        </tr>
+    }
+</table>
+<a href="/Birim/AddBirim" class="btn btn-primary">Add New Birim</a>

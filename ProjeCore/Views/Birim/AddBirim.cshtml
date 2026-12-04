@@ -1,0 +1,13 @@
+﻿@model ProjeCore.Models.Birim
+
+@{
+    Layout = "~/Views/Shared/_TestLayout.cshtml";
+}
+
+<br />
+<form class="form-group" method="post">
+    <b>Birim Ad:</b>
+    @Html.TextBoxFor(x => x.BirimAd, new { @class = "form-control" })
+    <br />
+    <button class="btn btn-success">Add Birim</button>
+</form>

@@ -1,0 +1,27 @@
+﻿@using ProjeCore.Models
+@model List<Personel>
+
+@{
+    Layout = "~/Views/Shared/_TestLayout.cshtml";
+}
+
+<br />
+<h2>@ViewBag.brm Departmanı</h2>
+<br />
+<table class="table table-bordered">
+    <tr>
+        <th>ID</th>
+        <th>Personnel Name</th>
+        <th>Personnel Surname</th>
+        <th>City</th>
+    </tr>
+    @foreach (var x in Model)
+    {
+        <tr>
+            <td>@x.PersonelID</td>
+            <td>@x.Ad</td>
+            <td>@x.Soyad</td>
+            <td>@x.City</td>
+        </tr>
+    }
+</table>

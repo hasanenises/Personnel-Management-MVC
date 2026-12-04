@@ -1,0 +1,16 @@
+﻿@model ProjeCore.Models.Birim
+
+@{
+	Layout = "~/Views/Shared/_TestLayout.cshtml";
+}
+<br />
+@using (Html.BeginForm("UpdateBirim", "Birim", FormMethod.Post))
+{
+	<b>Birim ID:</b>
+	@Html.TextBoxFor(x => x.BirimID, new { @class = "form-control" })
+	<br />
+	<b>Birim Ad:</b>
+	@Html.TextBoxFor(x => x.BirimAd, new { @class = "form-control" })
+	<br />
+	<button class="btn btn-success">Update Birim</button>
+}

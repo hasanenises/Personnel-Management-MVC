@@ -1,0 +1,32 @@
+﻿@using ProjeCore.Models
+@model List<Personel>
+
+@{
+    Layout = "~/Views/Shared/_TestLayout.cshtml";
+}
+
+<br />
+<table class="table table-bordered">
+    <tr>
+        <th>ID</th>
+        <th>Personnel Name</th>
+        <th>Personnel Surname</th>
+        <th>City</th>
+        <th>Birim</th>
+        <th>Delete</th>
+        <th>Update</th>
+    </tr>
+    @foreach (var x in Model)
+    {
+        <tr>
+            <td>@x.PersonelID</td>
+            <td>@x.Ad</td>
+            <td>@x.Soyad</td>
+            <td>@x.City</td>
+            <td>@x.Birim.BirimAd</td>
+            <td><a href="/Personelim/DeletePersonel/@x.PersonelID" class="btn btn-danger">Delete</a></td>
+            <td><a href="/Personelim/PersonelGetir/@x.PersonelID" class="btn btn-warning">Update</a></td>
+        </tr>
+    }
+</table>
+<a href="/Personelim/AddPersonel" class="btn btn-primary">Add New Personnel</a>

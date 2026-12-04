@@ -1,0 +1,25 @@
+﻿@model ProjeCore.Models.Personel
+
+@{
+	Layout = "~/Views/Shared/_TestLayout.cshtml";
+}
+<br />
+@using (Html.BeginForm("UpdatePersonel", "Personelim", FormMethod.Post))
+{
+	<b>Personel ID:</b>
+	@Html.TextBoxFor(x => x.PersonelID, new { @class = "form-control" })
+	<br />
+	<b>Personel Ad:</b>
+	@Html.TextBoxFor(x => x.Ad, new { @class = "form-control" })
+	<br />
+	<b>Personel Soyad:</b>
+	@Html.TextBoxFor(x => x.Soyad, new { @class = "form-control" })
+	<br />
+	<b>City:</b>
+	@Html.TextBoxFor(x => x.City, new { @class = "form-control" })
+	<br />
+	<b>Birim:</b>
+	@Html.DropDownListFor(x => x.BirimID, (List<SelectListItem>)ViewBag.va, new { @class = "form-control" })
+	<br />
+	<button class="btn btn-success">Update Personel</button>
+}
