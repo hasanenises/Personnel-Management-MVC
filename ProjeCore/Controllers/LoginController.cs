@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using ProjeCore.Models;
@@ -30,6 +31,12 @@ namespace ProjeCore.Controllers
 				return RedirectToAction("Index", "Personelim");
 			}
 			return View();
+		}
+		[HttpGet]
+		public async Task<IActionResult> LogOut()
+		{
+			await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
+			return RedirectToAction("Login", "Login"); 
 		}
 	}
 }
