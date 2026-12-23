@@ -1,26 +1,36 @@
-﻿@{
-    Layout = "~/Views/Shared/_TestLayout.cshtml";
+@model IReadOnlyList<DepartmentSummary>
+@{
+    ViewData["Title"] = "Departments";
 }
-@using ProjeCore.Models
-@model List<Birim>
-<br />
-<table class="table table-bordered">
-    <tr>
-        <th>ID</th>
-        <th>Birim Ad</th>
-        <th>Delete</th>
-        <th>Update</th>
-        <th>Details</th>
-    </tr>
-    @foreach (var x in Model)
+<header class="page-header">
+    <div><h1>Departments</h1><p>Manage the teams within your organization.</p></div>
+    <a asp-action="AddBirim" class="btn btn-primary">+ New department</a>
+</header>
+<section class="surface table-responsive">
+    @if (Model.Count == 0)
     {
-        <tr>
-            <td>@x.BirimID</td>
-            <td>@x.BirimAd</td>
-            <td><a href="/Birim/DeleteBirim/@x.BirimID" class="btn btn-danger">Delete</a></td>
-            <td><a href="/Birim/BirimGetir/@x.BirimID" class="btn btn-warning">Update</a></td>
-            <td><a href="/Birim/BirimDetay/@x.BirimID" class="btn btn-info">Details</a></td>
-        </tr>
+        <div class="empty">No departments found. Add your first department.</div>
     }
-</table>
-<a href="/Birim/AddBirim" class="btn btn-primary">Add New Birim</a>
+    else
+    {
+        <table class="table align-middle">
+            <thead><tr><th>Department</th><th>Personnel</th><th class="text-end">Actions</th></tr></thead>
+            <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td><a asp-action="BirimDetay" asp-route-id="@item.Id" class="record-name">@item.Name</a></td>
+                    <td><span class="badge-count">@item.Count</span></td>
+                    <td><div class="row-actions">
+                        <a asp-action="BirimDetay" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary">View</a>
+                        <a asp-action="BirimGetir" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">Edit</a>
+                        <form asp-action="DeleteBirim" asp-route-id="@item.Id" method="post" onsubmit="return confirm('Delete this department?');">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                        </form>
+                    </div></td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    }
+</section>

@@ -1,27 +1,23 @@
-﻿@using ProjeCore.Models
-@model List<Personel>
-
+@model IReadOnlyList<Personel>
 @{
-    Layout = "~/Views/Shared/_TestLayout.cshtml";
+    ViewData["Title"] = "Department details";
 }
-
-<br />
-<h2>@ViewBag.brm Departmanı</h2>
-<br />
-<table class="table table-bordered">
-    <tr>
-        <th>ID</th>
-        <th>Personnel Name</th>
-        <th>Personnel Surname</th>
-        <th>City</th>
-    </tr>
-    @foreach (var x in Model)
+<header class="page-header">
+    <div><h1>@ViewBag.Department</h1><p>@Model.Count personnel attached to this department.</p></div>
+    <a asp-action="Index" class="btn btn-outline-secondary">All departments</a>
+</header>
+<section class="surface table-responsive">
+    @if (Model.Count == 0)
     {
-        <tr>
-            <td>@x.PersonelID</td>
-            <td>@x.Ad</td>
-            <td>@x.Soyad</td>
-            <td>@x.City</td>
-        </tr>
+        <div class="empty">No personnel are currently assigned to this department.</div>
     }
-</table>
+    else
+    {
+        <table class="table align-middle"><thead><tr><th>Name</th><th>City</th><th class="text-end">Actions</th></tr></thead><tbody>
+        @foreach (var item in Model)
+        {
+            <tr><td class="record-name">@item.Ad @item.Soyad</td><td>@item.City</td><td class="text-end"><a asp-controller="Personelim" asp-action="PersonelGetir" asp-route-id="@item.PersonelID" class="btn btn-sm btn-outline-primary">Edit</a></td></tr>
+        }
+        </tbody></table>
+    }
+</section>

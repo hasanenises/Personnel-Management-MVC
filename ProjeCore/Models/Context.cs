@@ -1,16 +1,18 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 
-namespace ProjeCore.Models
+namespace ProjeCore.Models;
+
+public class Context(DbContextOptions<Context> options) : DbContext(options)
 {
-	public class Context : DbContext
-	{
-		protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-		{
-			optionsBuilder.UseSqlServer("server=.\\SQLEXPRESS;database=BirimDb;" +
-				"integrated security=true;TrustServerCertificate=True;");
-		}
-		public DbSet<Birim> Birims { get; set; }
-		public DbSet<Personel> Personels { get; set; }
-		public DbSet<Admin> Admins { get; set; }
-	}
+    public DbSet<Birim> Birims => Set<Birim>();
+    public DbSet<Personel> Personels => Set<Personel>();
+    public DbSet<Admin> Admins => Set<Admin>();
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<Personel>()
+            .HasOne(p => p.Birim).WithMany(b => b.Personels)
+            .HasForeignKey(p => p.BirimID).OnDelete(DeleteBehavior.Restrict);
+        modelBuilder.Entity<Admin>().HasIndex(a => a.Username).IsUnique();
+    }
 }

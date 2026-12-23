@@ -1,0 +1,22 @@
+name: Build and smoke test
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Restore
+        run: dotnet restore ProjeCore.slnx
+      - name: Build
+        run: dotnet build ProjeCore.slnx -c Release --no-restore
+      - name: Exercise application against temporary database
+        run: python3 tests/smoke.py

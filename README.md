@@ -1,260 +1,114 @@
 # Personnel Management MVC
 
-**A Personnel and Department Management Web Application built with ASP.NET Core MVC and Entity Framework Core.**
+**A practical workforce administration dashboard built with ASP.NET Core MVC and Entity Framework Core.**
 
-Personnel Management MVC is a web-based application designed to manage employee records and organizational departments. It demonstrates the use of the MVC architectural pattern, relational database relationships, CRUD operations, and cookie-based authentication.
+[![Build and smoke test](https://github.com/hasanenises/Personnel-Management-MVC/actions/workflows/ci.yml/badge.svg)](https://github.com/hasanenises/Personnel-Management-MVC/actions/workflows/ci.yml)
+![.NET 10](https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite)
+![SQL Server](https://img.shields.io/badge/SQL%20Server-supported-CC2927)
 
-![.NET 10](https://img.shields.io/badge/.NET-10.0-512BD4?style=flat-square&logo=dotnet)
-![C#](https://img.shields.io/badge/C%23-512BD4?style=flat-square&logo=csharp)
-![ASP.NET Core MVC](https://img.shields.io/badge/ASP.NET%20Core-MVC-512BD4?style=flat-square&logo=dotnet)
-![Entity Framework Core](https://img.shields.io/badge/Entity%20Framework-Core-512BD4?style=flat-square)
-![SQL Server](https://img.shields.io/badge/SQL%20Server-CC2927?style=flat-square&logo=microsoftsqlserver)
-
----
-
-## Table of Contents
-
-- [Overview](#overview)
-- [Features](#features)
-- [Technology Stack](#technology-stack)
-- [Architecture](#architecture)
-- [Database Model](#database-model)
-- [Project Structure](#project-structure)
-- [Getting Started](#getting-started)
-- [Configuration](#configuration)
-- [Security Considerations](#security-considerations)
-- [Future Improvements](#future-improvements)
-- [Author](#author)
-
-## Overview
-
-The application provides an administrative interface for managing personnel and departments.
-
-It uses ASP.NET Core MVC to organize application responsibilities into Models, Views, and Controllers. Entity Framework Core handles database operations and relationships, while cookie authentication protects application routes.
-
-The project focuses on practical implementation of core web development concepts using the .NET ecosystem.
+A lightweight application for managing an internal personnel directory and department assignments, without mandatory SQL Server installation. The original MVC structure and database relationship are retained, with a modern responsive interface, validation, authentication and a reproducible local setup.
 
 ## Features
 
-### Personnel Management
+- **Overview:** live totals for employees, departments and cities, plus department distribution.
+- **Personnel directory:** create, view, update and delete personnel; search by name or city; filter by department; paginate large directories.
+- **Departments:** list, create, rename and inspect assigned personnel. Nonempty departments cannot be deleted, avoiding accidental cascading data loss.
+- **Authentication:** cookie-based administrator login, ASP.NET Core Identity password hashing, request validation, rate-limited login and POST-only sign-out.
+- **Persistence:** SQLite by default, with SQL Server as an optional provider. No database credentials are committed.
+- **Verification:** repeatable smoke test against an actual running application with a temporary database.
 
-- View personnel records.
-- Add new personnel.
-- Update existing personnel information.
-- Delete personnel records.
-- Associate personnel with departments.
-- Display the department associated with each employee.
+## Quick start
 
-### Department Management
-
-- View department records.
-- Create new departments.
-- Update department information.
-- Delete departments.
-- Display department details.
-- List personnel belonging to a department.
-
-### Authentication
-
-- Administrator login page.
-- Cookie-based authentication.
-- Claims-based user identity.
-- Authentication required for protected application routes.
-
-## Technology Stack
-
-| Technology | Purpose |
-|---|---|
-| C# | Primary programming language |
-| .NET 10 | Development platform |
-| ASP.NET Core MVC | Web application framework |
-| Entity Framework Core 10 | Object-relational mapping |
-| Microsoft SQL Server | Relational database |
-| Razor Views | Server-side UI rendering |
-| Cookie Authentication | Authentication mechanism |
-| Git & GitHub | Version control and source code hosting |
-
-## Architecture
-
-The project follows the Model-View-Controller (MVC) architectural pattern.
-
-| Component | Responsibility |
-|---|---|
-| Models | Application entities and data relationships |
-| Views | User interface and Razor pages |
-| Controllers | Request handling and application operations |
-| Migrations | Database schema versioning |
-| Program.cs | Application configuration and middleware pipeline |
-
-## Database Model
-
-The application contains three main entities:
-
-**Admin**
-- AdminID
-- Username
-- Password
-
-**Personel**
-- PersonelID
-- Ad
-- Soyad
-- City
-- BirimID
-
-**Birim**
-- BirimID
-- BirimAd
-- Personels
-
-### Entity Relationships
-
-- A department can be associated with multiple personnel records.
-- Each personnel record contains a department reference.
-- Administrator records are used by the login mechanism.
-
-Entity Framework Core manages database access and the relationships between these entities.
-
-## Project Structure
-
-```text
-Personnel-Management-MVC/
-│
-├── ProjeCore/
-│   │
-│   ├── Controllers/
-│   │   ├── BirimController.cs
-│   │   ├── HomeController.cs
-│   │   ├── LoginController.cs
-│   │   └── PersonelimController.cs
-│   │
-│   ├── Models/
-│   │   ├── Admin.cs
-│   │   ├── Birim.cs
-│   │   ├── Context.cs
-│   │   ├── ErrorViewModel.cs
-│   │   └── Personel.cs
-│   │
-│   ├── Views/
-│   │   ├── Birim/
-│   │   ├── Home/
-│   │   ├── Login/
-│   │   ├── Personelim/
-│   │   └── Shared/
-│   │
-│   ├── Migrations/
-│   ├── wwwroot/
-│   ├── Program.cs
-│   └── ProjeCore.csproj
-│
-└── ProjeCore.slnx
-```
-
-## Getting Started
-
-### Prerequisites
-
-Before running the application, make sure you have:
-
-- .NET 10 SDK
-- Microsoft SQL Server or SQL Server Express
-- Entity Framework Core CLI
-- A compatible IDE such as Visual Studio
-
-### 1. Clone the Repository
+Requires the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0), Git, and any modern browser. No paid services or external database server are required.
 
 ```bash
 git clone https://github.com/hasanenises/Personnel-Management-MVC.git
-```
-
-### 2. Navigate to the Project Directory
-
-```bash
 cd Personnel-Management-MVC
-```
-
-### 3. Restore Dependencies
-
-```bash
 dotnet restore
 ```
 
-### 4. Install Entity Framework Core CLI
-
-If it is not already installed:
+Before the **first launch only**, choose an administrator password of 12–256 characters. Store it in development user secrets (which are not tracked by Git):
 
 ```bash
-dotnet tool install --global dotnet-ef
+dotnet user-secrets set "Personnel:AdminPassword" "REPLACE_WITH_A_LONG_UNIQUE_PASSWORD" --project ProjeCore
+dotnet run --project ProjeCore --launch-profile http
 ```
 
-### 5. Configure the Database
+Open **http://localhost:5116** and sign in as `admin` with the password you chose. An empty database is created automatically in the project directory. First create a department and then add personnel.
 
-Update the SQL Server connection string in:
-
-`ProjeCore/Models/Context.cs`
-
-Make sure your SQL Server instance is running and accessible.
-
-### 6. Apply Database Migrations
+After first launch, remove the bootstrap secret. The account is stored as an independently salted password hash in the database.
 
 ```bash
-dotnet ef database update --project ProjeCore
+dotnet user-secrets remove "Personnel:AdminPassword" --project ProjeCore
 ```
 
-### 7. Run the Application
+To change the initial username, set `Personnel:AdminUsername` before the first launch. Changing bootstrap settings later does not modify an existing account. This project does not currently implement a public signup or password-recovery flow.
+
+## Optional SQL Server
+
+SQLite is the default and best option for trying the project quickly. To use SQL Server instead, configure the provider and the SQL Server connection string, using user secrets in development:
 
 ```bash
-dotnet run --project ProjeCore
+dotnet user-secrets set "Database:Provider" "SqlServer" --project ProjeCore
+dotnet user-secrets set "ConnectionStrings:PersonnelSqlServer" "Server=.\\SQLEXPRESS;Database=BirimDb;Integrated Security=True;TrustServerCertificate=True" --project ProjeCore
+dotnet run --project ProjeCore --launch-profile http
 ```
 
-The application will display its local URL in the terminal. Open that URL in your browser.
+The example connection is for **local SQL Server Express only**. In a deployed environment use a trusted server certificate, a restricted database identity and HTTPS. The SQL Server migrations run on application startup.
+
+### Upgrading the original SQL Server project
+
+Back up the existing database before running the updated version. If you already use `BirimDb`, configure SQL Server as above rather than creating a new SQLite database. The new SQL Server migration widens the original plaintext-password column, adds a unique username constraint and replaces cascading department deletes with a restrictive foreign key. Original employee and department values remain intact. Existing administrator passwords are hashed on first application startup; they should then be changed through your administrator provisioning process because older backups may still contain plaintext. Duplicate usernames must be resolved beforehand. Database backups from the old version are sensitive.
+
+The migration is intended for a forward upgrade. Restoring a protected backup is the supported rollback procedure; plaintext password restoration is deliberately unsupported. The original migrations remain in the repository.
 
 ## Configuration
 
-The current database configuration uses:
+| Key | Purpose |
+|---|---|
+| `Database:Provider` | `Sqlite` (default) or `SqlServer` |
+| `ConnectionStrings:PersonnelSqlite` | Local SQLite path (default `personnel.db`) |
+| `ConnectionStrings:PersonnelSqlServer` | Required for SQL Server mode |
+| `Personnel:AdminUsername` | First administrator username (default `admin`) |
+| `Personnel:AdminPassword` | Unique initial password, first launch only |
 
-- SQL Server Express
-- Database name: `BirimDb`
-- Windows Integrated Security
+Environment variables use double underscores, e.g. `Personnel__AdminPassword`. Never commit real personnel databases or credentials. Development user secrets are not a production secrets management solution.
 
-You may need to modify the connection string to match your local SQL Server installation.
+## Architecture
 
-The application requires administrator data in the `Admins` database table for login.
+```text
+ProjeCore/
+├── Controllers/   # MVC endpoint and business flow
+├── Models/        # Entity models, input and page view models
+├── Services/      # Database initialization and password hashing
+├── Migrations/    # SQL Server schema evolution
+├── Views/         # Razor dashboard, directory, departments, login
+├── wwwroot/       # Offline CSS, Bootstrap and frontend scripts
+└── Program.cs     # DI, authentication, authorization and routing
+tests/
+└── smoke.py        # Live Kestrel/SQLite integration smoke test
+.github/workflows/
+└── ci.yml          # Automated build and integration checks
+```
 
-No default administrator credentials are provided in this repository.
+The database has three entities: `Admin` (credentials), `Birim` (department) and `Personel` (employee). A personnel record has exactly one department. A department can contain many records.
 
-## Security Considerations
+## Verification
 
-This project is a learning and development project. Its current authentication implementation should not be considered production-ready.
+Run the build and the integration smoke test from the repository root:
 
-Recommended security improvements include:
+```bash
+dotnet build ProjeCore.slnx -c Release
+python3 tests/smoke.py
+```
 
-- Hash passwords instead of storing them as plain text.
-- Use secure configuration for database credentials.
-- Add server-side input validation.
-- Use appropriate HTTP methods and anti-forgery protection for data-changing operations.
-- Review authorization rules before production deployment.
-- Enforce HTTPS in production.
+The test starts Kestrel on a temporary loopback port, uses a temporary SQLite database and exercises authentication, CSRF rejection, password hash storage, department/personnel CRUD, validation, search and filtering, safe deletion, persistence through restart and logout. It does not depend on personal records, application secrets, or a live SQL Server instance.
 
-## Future Improvements
+## Security and scope
 
-Potential areas for further development:
-
-- ASP.NET Core Identity integration.
-- Role-based authorization.
-- Search and filtering functionality.
-- Pagination for personnel records.
-- Dashboard statistics.
-- Improved validation and error handling.
-- Dependency injection for database context management.
-- Responsive user interface enhancements.
+This is a portfolio-oriented internal admin application, not a complete multi-tenant human resources information system. It uses server-side validation, password hashing, authentication fallback policy, anti-forgery tokens, a login rate limit and parameterized EF Core queries. Production hosting still requires a secure deployment, persistent data-protection keys, authorization review, access auditing, data retention policies and backups. SQL Server mode should be tested with your target database before deployment.
 
 ## Author
 
-**GitHub:** [hasanenises](https://github.com/hasanenises)
-
-**Repository:** [Personnel-Management-MVC](https://github.com/hasanenises/Personnel-Management-MVC)
-
----
-
-*Developed as an ASP.NET Core MVC project to demonstrate personnel management, database operations, and authentication concepts.*
+[hasanenises](https://github.com/hasanenises)

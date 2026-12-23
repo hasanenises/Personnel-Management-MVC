@@ -1,32 +1,52 @@
-﻿@using ProjeCore.Models
-@model List<Personel>
-
+@model PersonnelPage
 @{
-    Layout = "~/Views/Shared/_TestLayout.cshtml";
+    ViewData["Title"] = "Personnel";
 }
-
-<br />
-<table class="table table-bordered">
-    <tr>
-        <th>ID</th>
-        <th>Personnel Name</th>
-        <th>Personnel Surname</th>
-        <th>City</th>
-        <th>Birim</th>
-        <th>Delete</th>
-        <th>Update</th>
-    </tr>
-    @foreach (var x in Model)
+<header class="page-header">
+    <div><h1>Personnel directory</h1><p>Find and manage employee records.</p></div>
+    <a asp-action="AddPersonel" class="btn btn-primary">+ Add personnel</a>
+</header>
+<section class="surface">
+    <form method="get" asp-action="Index" class="filter-bar">
+        <div><label for="search" class="form-label">Search</label><input id="search" name="search" value="@Model.Search" class="form-control" placeholder="Name or city" maxlength="100" /></div>
+        <div><label for="departmentId" class="form-label">Department</label><select id="departmentId" name="departmentId" asp-items="Model.Departments" class="form-select"><option value="">All departments</option></select></div>
+        <div class="form-actions"><button type="submit" class="btn btn-primary">Filter</button><a asp-action="Index" class="btn btn-outline-secondary">Clear</a></div>
+    </form>
+    <div class="results-label">@Model.Total matching record(s)</div>
+    @if (Model.Items.Count == 0)
     {
-        <tr>
-            <td>@x.PersonelID</td>
-            <td>@x.Ad</td>
-            <td>@x.Soyad</td>
-            <td>@x.City</td>
-            <td>@x.Birim.BirimAd</td>
-            <td><a href="/Personelim/DeletePersonel/@x.PersonelID" class="btn btn-danger">Delete</a></td>
-            <td><a href="/Personelim/PersonelGetir/@x.PersonelID" class="btn btn-warning">Update</a></td>
-        </tr>
+        <div class="empty">No personnel match your selection.</div>
     }
-</table>
-<a href="/Personelim/AddPersonel" class="btn btn-primary">Add New Personnel</a>
+    else
+    {
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead><tr><th>Name</th><th>City</th><th>Department</th><th class="text-end">Actions</th></tr></thead>
+                <tbody>
+                @foreach (var item in Model.Items)
+                {
+                    <tr>
+                        <td class="record-name">@item.Ad @item.Soyad</td><td>@item.City</td><td><span class="badge-count">@item.Birim?.BirimAd</span></td>
+                        <td><div class="row-actions">
+                            <a asp-action="PersonelGetir" asp-route-id="@item.PersonelID" class="btn btn-sm btn-outline-primary">Edit</a>
+                            <form asp-action="DeletePersonel" asp-route-id="@item.PersonelID" method="post" onsubmit="return confirm('Delete this personnel record?');">
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                            </form>
+                        </div></td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+    @if (Model.PageCount > 1)
+    {
+        <nav aria-label="Pagination" class="pagination-bar">
+            @if (Model.Page > 1)
+            { <a asp-action="Index" asp-route-search="@Model.Search" asp-route-departmentId="@Model.DepartmentId" asp-route-page="@(Model.Page - 1)" class="btn btn-sm btn-outline-secondary">Previous</a> }
+            <span>Page @Model.Page of @Model.PageCount</span>
+            @if (Model.Page < Model.PageCount)
+            { <a asp-action="Index" asp-route-search="@Model.Search" asp-route-departmentId="@Model.DepartmentId" asp-route-page="@(Model.Page + 1)" class="btn btn-sm btn-outline-secondary">Next</a> }
+        </nav>
+    }
+</section>

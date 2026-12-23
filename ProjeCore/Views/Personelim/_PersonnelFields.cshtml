@@ -1,0 +1,9 @@
+@model PersonnelInput
+<div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+<div class="field-grid">
+    <div><label asp-for="Ad" class="form-label"></label><input asp-for="Ad" class="form-control" maxlength="80" /><span asp-validation-for="Ad" class="text-danger"></span></div>
+    <div><label asp-for="Soyad" class="form-label"></label><input asp-for="Soyad" class="form-control" maxlength="80" /><span asp-validation-for="Soyad" class="text-danger"></span></div>
+    <div><label asp-for="City" class="form-label"></label><input asp-for="City" class="form-control" maxlength="80" /><span asp-validation-for="City" class="text-danger"></span></div>
+    <div><label asp-for="BirimID" class="form-label"></label><select asp-for="BirimID" asp-items="ViewBag.Departments" class="form-select"><option value="">Select department</option></select><span asp-validation-for="BirimID" class="text-danger"></span></div>
+</div>
+<p class="text-secondary small mt-3">Need another department? <a asp-controller="Birim" asp-action="AddBirim">Create one.</a></p>

@@ -1,13 +1,17 @@
-﻿@model ProjeCore.Models.Birim
-
+@model DepartmentInput
 @{
-    Layout = "~/Views/Shared/_TestLayout.cshtml";
+    ViewData["Title"] = "New department";
 }
-
-<br />
-<form class="form-group" method="post">
-    <b>Birim Ad:</b>
-    @Html.TextBoxFor(x => x.BirimAd, new { @class = "form-control" })
-    <br />
-    <button class="btn btn-success">Add Birim</button>
-</form>
+<header class="page-header"><div><h1>New department</h1><p>Create an organizational unit.</p></div></header>
+<section class="surface form-surface">
+    <form asp-action="AddBirim" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+        <div class="mb-4">
+            <label asp-for="BirimAd" class="form-label"></label>
+            <input asp-for="BirimAd" class="form-control" autofocus maxlength="100" />
+            <span asp-validation-for="BirimAd" class="text-danger"></span>
+        </div>
+        <div class="form-actions"><button type="submit" class="btn btn-primary">Create department</button><a asp-action="Index" class="btn btn-outline-secondary">Cancel</a></div>
+    </form>
+</section>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

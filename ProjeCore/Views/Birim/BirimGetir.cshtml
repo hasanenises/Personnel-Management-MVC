@@ -1,16 +1,18 @@
-﻿@model ProjeCore.Models.Birim
-
+@model DepartmentInput
 @{
-	Layout = "~/Views/Shared/_TestLayout.cshtml";
+    ViewData["Title"] = "Edit department";
 }
-<br />
-@using (Html.BeginForm("UpdateBirim", "Birim", FormMethod.Post))
-{
-	<b>Birim ID:</b>
-	@Html.TextBoxFor(x => x.BirimID, new { @class = "form-control" })
-	<br />
-	<b>Birim Ad:</b>
-	@Html.TextBoxFor(x => x.BirimAd, new { @class = "form-control" })
-	<br />
-	<button class="btn btn-success">Update Birim</button>
-}
+<header class="page-header"><div><h1>Edit department</h1><p>Update the department name.</p></div></header>
+<section class="surface form-surface">
+    <form asp-action="UpdateBirim" method="post">
+        <input asp-for="BirimID" type="hidden" />
+        <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+        <div class="mb-4">
+            <label asp-for="BirimAd" class="form-label"></label>
+            <input asp-for="BirimAd" class="form-control" autofocus maxlength="100" />
+            <span asp-validation-for="BirimAd" class="text-danger"></span>
+        </div>
+        <div class="form-actions"><button type="submit" class="btn btn-primary">Save changes</button><a asp-action="Index" class="btn btn-outline-secondary">Cancel</a></div>
+    </form>
+</section>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

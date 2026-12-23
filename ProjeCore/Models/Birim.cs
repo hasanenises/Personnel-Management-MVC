@@ -1,13 +1,10 @@
-﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations;
 
-namespace ProjeCore.Models
+namespace ProjeCore.Models;
+
+public class Birim
 {
-	public class Birim
-	{
-		[Key]
-		public int BirimID { get; set; }
-		public string BirimAd { get; set; }
-
-		public IList<Personel> Personels { get; set; }
-	}
+    [Key] public int BirimID { get; set; }
+    [Required] public string BirimAd { get; set; } = "";
+    public ICollection<Personel> Personels { get; set; } = new List<Personel>();
 }

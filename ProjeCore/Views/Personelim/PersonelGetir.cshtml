@@ -1,25 +1,13 @@
-﻿@model ProjeCore.Models.Personel
-
+@model PersonnelInput
 @{
-	Layout = "~/Views/Shared/_TestLayout.cshtml";
+    ViewData["Title"] = "Edit personnel";
 }
-<br />
-@using (Html.BeginForm("UpdatePersonel", "Personelim", FormMethod.Post))
-{
-	<b>Personel ID:</b>
-	@Html.TextBoxFor(x => x.PersonelID, new { @class = "form-control" })
-	<br />
-	<b>Personel Ad:</b>
-	@Html.TextBoxFor(x => x.Ad, new { @class = "form-control" })
-	<br />
-	<b>Personel Soyad:</b>
-	@Html.TextBoxFor(x => x.Soyad, new { @class = "form-control" })
-	<br />
-	<b>City:</b>
-	@Html.TextBoxFor(x => x.City, new { @class = "form-control" })
-	<br />
-	<b>Birim:</b>
-	@Html.DropDownListFor(x => x.BirimID, (List<SelectListItem>)ViewBag.va, new { @class = "form-control" })
-	<br />
-	<button class="btn btn-success">Update Personel</button>
-}
+<header class="page-header"><div><h1>Edit personnel</h1><p>Update a directory record.</p></div></header>
+<section class="surface form-surface">
+    <form asp-action="UpdatePersonel" method="post">
+        <input asp-for="PersonelID" type="hidden" />
+        <partial name="_PersonnelFields" model="Model" />
+        <div class="form-actions mt-4"><button type="submit" class="btn btn-primary">Save changes</button><a asp-action="Index" class="btn btn-outline-secondary">Cancel</a></div>
+    </form>
+</section>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

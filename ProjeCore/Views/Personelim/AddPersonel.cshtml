@@ -1,22 +1,12 @@
-﻿@model ProjeCore.Models.Personel
-
+@model PersonnelInput
 @{
-    Layout = "~/Views/Shared/_TestLayout.cshtml";
+    ViewData["Title"] = "New personnel";
 }
-
-<br />
-<form class="form-group" method="post">
-    <b>Personel Ad:</b>
-    @Html.TextBoxFor(x => x.Ad, new { @class = "form-control" })
-    <br />
-    <b>Personel Soyad:</b>
-    @Html.TextBoxFor(x => x.Soyad, new { @class = "form-control" })
-    <br />
-    <b>City:</b>
-    @Html.TextBoxFor(x => x.City, new { @class = "form-control" })
-    <br />
-    <b>Birim:</b>
-    @Html.DropDownListFor(x => x.Birim.BirimID, (List<SelectListItem>)ViewBag.v, new { @class = "form-control" })
-    <br />
-    <button class="btn btn-success">Add Personel</button>
-</form>
+<header class="page-header"><div><h1>Add personnel</h1><p>Create a record in the directory.</p></div></header>
+<section class="surface form-surface">
+    <form asp-action="AddPersonel" method="post">
+        <partial name="_PersonnelFields" model="Model" />
+        <div class="form-actions mt-4"><button type="submit" class="btn btn-primary">Create record</button><a asp-action="Index" class="btn btn-outline-secondary">Cancel</a></div>
+    </form>
+</section>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

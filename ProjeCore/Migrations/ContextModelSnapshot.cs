@@ -29,15 +29,21 @@ namespace ProjeCore.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("AdminID"));
 
-                    b.Property<string>("Password")
+                    b.Property<string>("PasswordHash")
                         .IsRequired()
-                        .HasColumnType("Nvarchar(10)");
+                        .HasMaxLength(512)
+                        .HasColumnType("nvarchar(512)")
+                        .HasColumnName("Password");
 
                     b.Property<string>("Username")
                         .IsRequired()
-                        .HasColumnType("Nvarchar(30)");
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
 
                     b.HasKey("AdminID");
+
+                    b.HasIndex("Username")
+                        .IsUnique();
 
                     b.ToTable("Admins");
                 });
@@ -94,7 +100,7 @@ namespace ProjeCore.Migrations
                     b.HasOne("ProjeCore.Models.Birim", "Birim")
                         .WithMany("Personels")
                         .HasForeignKey("BirimID")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Birim");

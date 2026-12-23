@@ -1,8 +1,32 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+@model DashboardMetrics
+@{
+    ViewData["Title"] = "Overview";
 }
-
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<header class="page-header">
+    <div><h1>Workforce overview</h1><p>Track your organization at a glance.</p></div>
+    <a asp-controller="Personelim" asp-action="AddPersonel" class="btn btn-primary">+ Add personnel</a>
+</header>
+<div class="metric-grid">
+    <section class="metric"><span>PERSONNEL</span><strong>@Model.Personnel</strong><p>Active directory records</p></section>
+    <section class="metric"><span>DEPARTMENTS</span><strong>@Model.Departments</strong><p>Organizational units</p></section>
+    <section class="metric"><span>CITIES</span><strong>@Model.Cities</strong><p>Locations represented</p></section>
 </div>
+<section class="surface">
+    <div class="surface-heading"><div><h2>Department distribution</h2><p>Personnel count by organizational unit.</p></div><a asp-controller="Birim" asp-action="AddBirim" class="btn btn-outline-primary">+ New department</a></div>
+    @if (Model.Distribution.Count == 0)
+    {
+        <div class="empty">No departments yet. Create a department to start your personnel directory.</div>
+    }
+    else
+    {
+        @foreach (var item in Model.Distribution)
+        {
+            var percent = Model.Personnel == 0 ? 0 : (int)Math.Round(item.Count * 100.0 / Model.Personnel);
+            <div class="distribution-row">
+                <a asp-controller="Birim" asp-action="BirimDetay" asp-route-id="@item.Id">@item.Name</a>
+                <div class="progress" role="progressbar" aria-valuenow="@percent" aria-valuemin="0" aria-valuemax="100" aria-label="@item.Name share"><div class="progress-bar" style="width:@(percent)%"></div></div>
+                <strong>@item.Count</strong>
+            </div>
+        }
+    }
+</section>
