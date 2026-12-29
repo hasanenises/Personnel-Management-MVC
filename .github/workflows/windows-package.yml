@@ -27,7 +27,9 @@ jobs:
         shell: pwsh
         run: |
           $csc = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
-          & $csc /nologo /target:winexe /optimize+ /platform:x64 /r:System.Windows.Forms.dll /r:System.Drawing.dll /out:package/BASLAT.exe Launcher/PersonnelLauncher.cs
+          $source = Join-Path $PWD 'Launcher\PersonnelLauncher.cs'
+          $out = Join-Path $PWD 'package\BASLAT.exe'
+          & $csc /nologo /target:winexe /optimize+ /platform:x64 /r:System.Windows.Forms.dll /r:System.Drawing.dll "/out:$out" $source
           if ($LASTEXITCODE -ne 0) { throw 'Launcher compilation failed' }
           @'
           Personnel Management for Windows
@@ -41,6 +43,28 @@ jobs:
           Runtime: https://dotnet.microsoft.com/download/dotnet/10.0
           Source: https://github.com/hasanenises/Personnel-Management-MVC
           '@ | Set-Content -LiteralPath package/START-HERE.txt -Encoding UTF8
+      - name: Include third-party notices
+        shell: pwsh
+        run: |
+          $assets = Get-Content ProjeCore/obj/project.assets.json -Raw | ConvertFrom-Json
+          $packageRoot = $assets.packageFolders.PSObject.Properties.Name | Select-Object -First 1
+          New-Item -ItemType Directory -Path package/third-party | Out-Null
+          $inventory = foreach ($entry in $assets.libraries.PSObject.Properties) {
+            if ($entry.Value.type -ne 'package') { continue }
+            $name = $entry.Name.Replace('/','-')
+            $folder = Join-Path $packageRoot $entry.Value.path
+            $packageId = $entry.Name.Split('/')[0]
+            $version = $entry.Name.Split('/')[1]
+            "$packageId $version — https://www.nuget.org/packages/$packageId/$version"
+            $notices = Get-ChildItem -LiteralPath $folder -Recurse -File -ErrorAction Stop | Where-Object { $_.Name -match '^(license|notice|copying|third.?party.?notices)([._-]|$)' }
+            foreach ($file in $notices) {
+              $relative = $file.FullName.Substring($folder.Length).TrimStart('\','/')
+              $dest = Join-Path (Join-Path 'package/third-party' $name) $relative
+              New-Item -ItemType Directory -Force -Path (Split-Path $dest) | Out-Null
+              Copy-Item -LiteralPath $file.FullName -Destination $dest
+            }
+          }
+          $inventory | Set-Content -LiteralPath package/third-party/PACKAGES.txt -Encoding UTF8
       - name: Verify launch using an isolated database
         shell: pwsh
         run: |
