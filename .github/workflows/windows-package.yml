@@ -1,0 +1,73 @@
+name: Windows desktop launcher package
+on:
+  push:
+    branches: [master]
+    paths:
+      - '.github/workflows/windows-package.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Publish local web workspace
+        shell: pwsh
+        run: |
+          dotnet publish ProjeCore/ProjeCore.csproj -c Release -r win-x64 --self-contained false -o package/app
+          if ($LASTEXITCODE -ne 0) { throw 'Application publish failed' }
+      - name: Compile graphical launcher
+        shell: pwsh
+        run: |
+          $csc = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
+          & $csc /nologo /target:winexe /optimize+ /platform:x64 /r:System.Windows.Forms.dll /r:System.Drawing.dll /out:package/BASLAT.exe Launcher/PersonnelLauncher.cs
+          if ($LASTEXITCODE -ne 0) { throw 'Launcher compilation failed' }
+          @'
+          Personnel Management for Windows
+
+          1. Install the ASP.NET Core 10 Runtime (Windows x64) if needed.
+          2. Extract the entire ZIP to a writable folder.
+          3. Double-click BASLAT.exe. Choose your own administrator password on first use.
+          4. The browser opens automatically after the local server starts.
+             Keep the launcher window open while using the app. Close it when finished.
+          The default data stays in the app folder.
+          Runtime: https://dotnet.microsoft.com/download/dotnet/10.0
+          Source: https://github.com/hasanenises/Personnel-Management-MVC
+          '@ | Set-Content -LiteralPath package/START-HERE.txt -Encoding UTF8
+      - name: Verify launch using an isolated database
+        shell: pwsh
+        run: |
+          $scratch = Join-Path $env:RUNNER_TEMP "personnel-launcher-test"
+          New-Item -ItemType Directory -Path $scratch -ErrorAction Stop | Out-Null
+          $launcher = Join-Path $PWD 'package\BASLAT.exe'
+          $process = Start-Process -FilePath $launcher -ArgumentList @('--self-test', ('"' + $scratch + '"')) -WindowStyle Hidden -PassThru
+          if (!$process.WaitForExit(75000)) { throw 'Launcher readiness timeout' }
+          if ($process.ExitCode -ne 0) { throw "Launcher self-test failed: $($process.ExitCode)" }
+          if (!(Test-Path (Join-Path $scratch 'personnel.db'))) { throw 'Isolated database was not created' }
+          if (Test-Path package/app/personnel.db) { throw 'Unexpected database included in package' }
+      - name: Create Windows ZIP
+        shell: pwsh
+        run: |
+          Compress-Archive -Path package/* -DestinationPath Personnel-Management-Windows-x64.zip
+          Get-FileHash Personnel-Management-Windows-x64.zip -Algorithm SHA256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Personnel-Management-Windows-x64
+          path: Personnel-Management-Windows-x64.zip
+      - name: Publish Windows package
+        if: github.ref == 'refs/heads/master'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view v1.1.0-windows --repo "${{ github.repository }}"
+          if ($LASTEXITCODE -eq 0) { throw 'Release already exists; do not overwrite published artifacts.' }
+          gh release create v1.1.0-windows Personnel-Management-Windows-x64.zip --target "${{ github.sha }}" --title "Personnel Management — Windows package" --notes "Download and extract the complete ZIP, then double-click BASLAT.exe. Requires ASP.NET Core 10 Runtime x64 on Windows. The local workspace opens in your browser, and first-time setup lets you choose your own administrator password. The package is unsigned; Windows may display a publisher warning." --repo "${{ github.repository }}"
+          if ($LASTEXITCODE -ne 0) { throw 'Release publication failed' }
