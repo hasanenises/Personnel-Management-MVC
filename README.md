@@ -17,9 +17,14 @@ Personnel Management provides a simple internal administration dashboard for man
 
 ## Getting started
 
-Follow the [local setup guide](docs/LOCAL-SETUP.md) to start the application. Open [http://localhost:5116](http://localhost:5116) in your browser once it is running, sign in and create a department before adding personnel.
+**[Download the Windows package](https://github.com/hasanenises/Personnel-Management-MVC/releases/latest/download/Personnel-Management-Windows-x64.zip)**
 
-The default setup uses a local database and needs no paid services or external database server. SQL Server is optional.
+1. Install the free [ASP.NET Core 10 Runtime (Windows x64)](https://dotnet.microsoft.com/download/dotnet/10.0) if it is not already installed.
+2. Extract the complete ZIP to a writable folder and double-click **BASLAT.exe**.
+3. Choose your administrator password on first use. The workspace opens in your browser automatically.
+4. Create a department before adding personnel. Keep the small launcher window open until you finish.
+
+The Windows package keeps its own local database and needs no paid services or external database server. For source use or optional SQL Server configuration, see the [local setup guide](docs/LOCAL-SETUP.md).
 
 ## Scope
 
