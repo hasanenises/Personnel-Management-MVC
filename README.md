@@ -4,6 +4,8 @@
 
 Personnel Management provides a simple internal administration dashboard for managing employee records, departments and assignments.
 
+**Technology:** C# · ASP.NET Core MVC · Entity Framework Core · SQLite / SQL Server
+
 ## What you can do
 
 - View employee, department and city totals from the dashboard.
