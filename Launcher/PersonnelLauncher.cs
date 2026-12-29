@@ -121,6 +121,13 @@ internal sealed class PersonnelServer
         var info = new ProcessStartInfo(ExePath);
         info.WorkingDirectory = WorkDir;
         info.Arguments = "--urls " + Url;
+        // Keep the portable release independent of secrets or database overrides belonging to a source checkout.
+        bool portable = String.Equals(WorkDir, Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "app"), StringComparison.OrdinalIgnoreCase);
+        if (portable && !test)
+        {
+            info.Arguments += " --Database:Provider=Sqlite \"--ConnectionStrings:PersonnelSqlite=Data Source=personnel.db\" --Personnel:AdminUsername=admin";
+            if (String.IsNullOrEmpty(password)) info.Arguments += " --Personnel:AdminPassword=";
+        }
         info.UseShellExecute = false;
         info.CreateNoWindow = true;
         info.WindowStyle = ProcessWindowStyle.Hidden;
