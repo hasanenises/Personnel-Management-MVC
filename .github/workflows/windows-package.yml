@@ -67,7 +67,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view v1.1.0-windows --repo "${{ github.repository }}"
+          gh release view v1.1.1-windows --repo "${{ github.repository }}"
           if ($LASTEXITCODE -eq 0) { throw 'Release already exists; do not overwrite published artifacts.' }
-          gh release create v1.1.0-windows Personnel-Management-Windows-x64.zip --target "${{ github.sha }}" --title "Personnel Management — Windows package" --notes "Download and extract the complete ZIP, then double-click BASLAT.exe. Requires ASP.NET Core 10 Runtime x64 on Windows. The local workspace opens in your browser, and first-time setup lets you choose your own administrator password. The package is unsigned; Windows may display a publisher warning." --repo "${{ github.repository }}"
+          gh release create v1.1.1-windows Personnel-Management-Windows-x64.zip --target "${{ github.sha }}" --latest --title "Personnel Management — Windows package" --notes "Download and extract the complete ZIP, then double-click BASLAT.exe. Requires ASP.NET Core 10 Runtime x64 on Windows. The local workspace opens in your browser, and first-time setup lets you choose your own administrator password. The package creates its own local SQLite database and does not use a source checkout's database settings. The package is unsigned; Windows may display a publisher warning." --repo "${{ github.repository }}"
           if ($LASTEXITCODE -ne 0) { throw 'Release publication failed' }
+
+          gh release view v1.1.0-windows --repo "${{ github.repository }}"
+          if ($LASTEXITCODE -eq 0) {
+            gh release edit v1.1.0-windows --prerelease --notes "Superseded by v1.1.1-windows. Use the latest release, which isolates its SQLite database from existing development settings." --repo "${{ github.repository }}"
+            if ($LASTEXITCODE -ne 0) { throw 'Could not mark old package superseded' }
+          }
