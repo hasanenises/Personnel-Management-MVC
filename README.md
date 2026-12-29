@@ -26,3 +26,7 @@ Designed as an internal personnel directory rather than a complete HR platform. 
 ## Author
 
 [hasanenises](https://github.com/hasanenises)
+
+## Technologies
+
+C#, ASP.NET Core MVC, Entity Framework Core, SQLite, SQL Server.
